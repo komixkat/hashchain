@@ -6,9 +6,7 @@ Live at **[komixkat.github.io/hashchain](https://komixkat.github.io/hashchain/)*
 
 ## What it does
 
-You pick a secret passphrase. It generates "X" unique tokens tied to that passphrase and time of generation. Drop one token at the bottom of each post. Anyone can verify two consecutive tokens actually chain together with a single SHA-512 call. Nobody can fake the next token without knowing your passphrase.
-
-The chain is one-way. Seeing token #42 tells you nothing about token #41. The passphrase never leaves your browser.
+Generates unique tokens tied to a passphrase and time of generation. Drop one token at the bottom of each post which can be verified by others via SHA-512.
 
 ---
 
@@ -29,7 +27,7 @@ Download `index.html` and open it in any browser. No Oneko tho...
 
 ---
 
-## How the 'magic' works
+## How it works
 
 Your salted passphrase is run through SHA-512 "X" times before anything else happens, which makes brute-forcing it slow. Then the site builds a chain by hashing forward. You post in reverse order, so each new token you reveal is the preimage of the previous one.
 
